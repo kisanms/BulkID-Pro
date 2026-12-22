@@ -1,0 +1,108 @@
+============================================================
+      BulkID Pro — Aasaan Step-by-Step Guide (Hinglish)
+============================================================
+
+Yeh software schools, colleges, offices aur digital printing
+press ke liye 100% OFFLINE Bulk ID Card & Print Sheet banata
+hai (300 DPI print-ready PDF ke saath).
+
+------------------------------------------------------------
+SHURUAT: Activation / Demo Mode (Sirf Pehli Baar)
+------------------------------------------------------------
+- Software kholte hi Registration screen aayegi.
+- Shop Name, Owner Name, Mobile, City aur Plan bhar kar
+  "Submit for License Approval" dabayein.
+- Approval milte hi software apne-aap unlock ho jayega.
+- Agar sirf demo dekhna hai to "Try Demo (Max 10 Cards
+  with Watermark)" dabayein.
+- Active license internet na hone par bhi 7 din tak bina
+  ruke kaam karta hai.
+
+------------------------------------------------------------
+4-STEP ID CARD BANANE KA TARIKA
+------------------------------------------------------------
+
+STEP 1: Card Design (Blank JPG / PNG Upload)
+- Upar "1. Card Design" button dabayein.
+- CorelDraw ya Photoshop se nikala hua blank Front card
+  JPG/PNG upload karein.
+- Agar 2-side card hai, to Back side design bhi upload karein.
+- "Done — Aage Badhein" dabayein.
+
+STEP 2: Excel List Upload (.xlsx / .csv)
+- "2. Excel List" button dabayein aur apni Excel/CSV file
+  chunein (jisme Roll_No, Student_Name, Class, Mobile wagairah ho).
+- Test karne ke liye upar "Sample Excel" button se ready file
+  download kar sakte hain.
+
+STEP 3: Photos Folder Chunein
+- "3. Photos Folder" button dabayein aur jis folder mein sabhi
+  students ki photos hain woh chunein (.jpg, .jpeg, .png).
+- Left panel mein "Photo Kis Naam Se Match Ho?" chunein
+  (jaise Roll_No "101" → "101.jpg" apne-aap match ho jayegi).
+- Niche "Photo Check" box mein dekh lein:
+  * Total Cards
+  * Photo Mili (Green)
+  * Missing Photos (Red list — print se pehle sahi kar lein!)
+
+------------------------------------------------------------
+CARD PAR DETAILS SET KARNA
+------------------------------------------------------------
+1. Text Add Karein:
+   - Left panel ke Excel Columns (Student_Name, Class, etc.)
+     par click karein ya seedha card par drag karein.
+   - Heading/fixed text ke liye "Apna Text Likhein" dabayein.
+   - Right panel se Font (Hindi/English), Size, Color, Bold,
+     Italic, Alignment badlein.
+   - "Auto-Fit Lamba Naam" ON rakhein — bada naam box mein
+     apne-aap chhota hokar fit ho jayega.
+
+2. Photo Box Add Karein:
+   - Left panel se "Photo Box" dabayein aur sahi jagah rakhein.
+   - Shape chunein: Square / Rounded / Circle.
+   - Photo Cutting Style: Auto Face / Upar se / Beech se.
+     (Seedhi photo, bina stretch kiye crisp cutting!)
+
+3. QR Code / Barcode Add Karein:
+   - Left panel se "QR / Barcode" dabayein.
+   - Right panel se QR Code ya Barcode chunein aur "Kis Excel
+     Column se banega?" select karein (jaise Roll_No).
+   - Barcode ke liye box ko thoda chauda (rectangular) rakhein.
+
+4. Live Check Karein:
+   - Card ke upar "Pichhla" / "Agla" button daba kar alag-alag
+     students ka real card, photo aur QR/Barcode dekh lein.
+   - Back side ke liye "Back Side" tab par click karein.
+
+------------------------------------------------------------
+PRINT SHEET SETTING (Right Panel Niche)
+------------------------------------------------------------
+- Paper Size chunein: 12x18, 13x19, A4, A3, ya PVC Tray 10-Card.
+- Card Size (mm) aur Gap (mm) set karein (default: 86x54 mm).
+- "Cutting Lines (Crop Marks)" tick rakhein — cutting aasaan hogi.
+- 2-side card ke liye "2-Side Print (Ulta-Seedha Match)" tick
+  karein — Back side apne-aap mirror hokar exact align hogi.
+- Niche chhote diagram mein dekh lein ki ek sheet par kitne
+  cards aayenge.
+
+------------------------------------------------------------
+STEP 4: Print PDF Banayein
+------------------------------------------------------------
+- Hara (Green) "4. Print PDF Banayein" button dabayein.
+- PDF save karne ki jagah chunein.
+- Progress bar complete hote hi 300 DPI print-ready PDF ban
+  jayegi aur output folder apne-aap khul jayega!
+
+------------------------------------------------------------
+EXTRA KAAM KI CHEEZEIN (Upar Right Side)
+------------------------------------------------------------
+- Save Project / Open Project: Apna banaya hua card design
+  (.bulkid file) save karein aur baad mein dobara kholein.
+- Language Button: English / Hinglish / हिन्दी mein badlein.
+- Light / Dark Button: Apni pasand ka theme chunein.
+- Pro Active / Demo Mode Button: License status dekhne ya
+  account deactivate karne ke liye click karein.
+
+============================================================
+           BulkID Pro — Simple. Fast. 100% Offline.
+============================================================

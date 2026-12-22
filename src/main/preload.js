@@ -1,0 +1,26 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('bulkid', {
+  openImage: (sideLabel) => ipcRenderer.invoke('dialog:open-image', sideLabel),
+  openExcel: () => ipcRenderer.invoke('dialog:open-excel'),
+  openPhotosFolder: () => ipcRenderer.invoke('dialog:open-photos-folder'),
+  matchPhotos: (payload) => ipcRenderer.invoke('photos:match', payload),
+  readPhotoDataUrl: (filePath) => ipcRenderer.invoke('photo:read-data-url', filePath),
+  readCroppedPhotoDataUrl: (payload) => ipcRenderer.invoke('photo:read-cropped-data-url', payload),
+  clearPhotoCache: () => ipcRenderer.invoke('photo:clear-cache'),
+  generateCodeDataUrl: (payload) => ipcRenderer.invoke('code:generate-data-url', payload),
+  downloadSampleExcel: () => ipcRenderer.invoke('excel:download-sample'),
+  saveProject: (projectData) => ipcRenderer.invoke('project:save', projectData),
+  loadProject: () => ipcRenderer.invoke('project:load'),
+  listFonts: () => ipcRenderer.invoke('fonts:list'),
+  getLicenseStatus: () => ipcRenderer.invoke('license:status'),
+  enableDemoMode: () => ipcRenderer.invoke('license:demo'),
+  registerLicense: (formData) => ipcRenderer.invoke('license:register', formData),
+  checkLicenseStatus: () => ipcRenderer.invoke('license:check'),
+  deactivateLicense: (reason) => ipcRenderer.invoke('license:deactivate', reason),
+  pdfStart: (payload) => ipcRenderer.invoke('pdf:start', payload),
+  pdfAddCard: (payload) => ipcRenderer.invoke('pdf:add-card', payload),
+  pdfFinish: () => ipcRenderer.invoke('pdf:finish'),
+  pdfCancel: () => ipcRenderer.invoke('pdf:cancel'),
+  openFolder: (filePath) => ipcRenderer.invoke('shell:open-folder', filePath),
+});
