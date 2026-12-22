@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+release/
+out/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+*.enc
+
+# Runtime / temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Generated sample/user project outputs
+*.bulkid
+BulkID_Print_*.pdf
+BulkID_Sample_*.xlsx
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
