@@ -8,6 +8,7 @@ import {
   GripVertical,
   Columns3,
   Plus,
+  PenTool,
 } from 'lucide-react';
 
 export default function LeftDataPanel({
@@ -21,6 +22,7 @@ export default function LeftDataPanel({
   onAddTextElement,
   onAddPhotoBox,
   onAddQrBox,
+  onAddSignatureBox,
   onAddStaticText,
   t,
 }) {
@@ -52,6 +54,13 @@ export default function LeftDataPanel({
             {t.qrBarcode}
           </button>
         </div>
+        <button
+          onClick={onAddSignatureBox}
+          className="mt-2 w-full flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-violet-50 hover:bg-violet-100 border border-violet-300 text-violet-800 text-xs font-bold transition-colors"
+        >
+          <PenTool className="w-3.5 h-3.5 text-violet-600" />
+          {t.signatureBox} (Optional)
+        </button>
         <button
           onClick={onAddStaticText}
           className="mt-2 w-full flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold transition-colors"

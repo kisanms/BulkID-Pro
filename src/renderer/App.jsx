@@ -14,9 +14,10 @@ import { TRANSLATIONS } from './constants/i18n';
 const makeId = () => `el_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
 export default function App() {
-  // Step 1: Card Designs
+  // Step 1: Card Designs & Optional Signature
   const [frontDesign, setFrontDesign] = useState(null);
   const [backDesign, setBackDesign] = useState(null);
+  const [signatureDesign, setSignatureDesign] = useState(null);
   const [isDesignModalOpen, setIsDesignModalOpen] = useState(false);
   const [activeSide, setActiveSide] = useState('front');
 
@@ -209,6 +210,72 @@ export default function App() {
     }
   };
 
+  const handleUploadSignature = async () => {
+    const res = await window.bulkid.openImage('Signature');
+    if (!res) return;
+    setSignatureDesign(res);
+
+    // Update existing signature box on active side, or add one at bottom-right
+    const existing = (elementsBySide[activeSide] || []).find((el) => el.type === 'signature');
+    if (existing) {
+      setElementsBySide((prev) => ({
+        ...prev,
+        [activeSide]: (prev[activeSide] || []).map((el) =>
+          el.id === existing.id
+            ? { ...el, imageDataUrl: res.dataUrl, fileName: res.fileName }
+            : el
+        ),
+      }));
+      setSelectedId(existing.id);
+    } else {
+      const stageDims = stageDimsRef.current || { width: 500, height: 314 };
+      const boxW = 120;
+      const boxH = 54;
+      const newEl = {
+        id: makeId(),
+        type: 'signature',
+        imageDataUrl: res.dataUrl,
+        fileName: res.fileName,
+        label: 'Principal',
+        labelFontSize: 10,
+        labelColor: '#1e293b',
+        removeWhiteBg: true,
+        opacity: 1,
+        x: Math.max(12, Math.round(stageDims.width - boxW - 18)),
+        y: Math.max(12, Math.round(stageDims.height - boxH - 14)),
+        width: boxW,
+        height: boxH,
+      };
+      setElementsBySide((prev) => ({
+        ...prev,
+        [activeSide]: [...(prev[activeSide] || []), newEl],
+      }));
+      setSelectedId(newEl.id);
+    }
+    showToast('Signature image loaded!', 'success');
+  };
+
+  const handleClearSignature = () => {
+    setSignatureDesign(null);
+    setElementsBySide((prev) => ({
+      ...prev,
+      front: (prev.front || []).filter((el) => el.type !== 'signature'),
+      back: (prev.back || []).filter((el) => el.type !== 'signature'),
+    }));
+    showToast('Signature removed.', 'info');
+  };
+
+  const handleUploadSignatureForElement = async (elementId) => {
+    const res = await window.bulkid.openImage('Signature');
+    if (!res) return;
+    setSignatureDesign(res);
+    handleUpdateElement(elementId, {
+      imageDataUrl: res.dataUrl,
+      fileName: res.fileName,
+    });
+    showToast('Signature image updated!', 'success');
+  };
+
   // Handler: Step 2
   const handleUploadExcel = async () => {
     try {
@@ -370,6 +437,7 @@ export default function App() {
       version: 1,
       frontDesign,
       backDesign,
+      signatureDesign,
       elementsBySide,
       sheetSettings,
       idColumn,
@@ -387,6 +455,7 @@ export default function App() {
       const d = res.data;
       if (d.frontDesign) setFrontDesign(d.frontDesign);
       if (d.backDesign) setBackDesign(d.backDesign);
+      if (d.signatureDesign) setSignatureDesign(d.signatureDesign);
       if (d.elementsBySide) setElementsBySide(d.elementsBySide);
       if (d.sheetSettings) setSheetSettings(d.sheetSettings);
       if (d.idColumn) setIdColumn(d.idColumn);
@@ -477,6 +546,27 @@ export default function App() {
     });
   };
 
+  const handleAddSignatureBox = () => {
+    const stageDims = stageDimsRef.current || { width: 500, height: 314 };
+    const boxW = 120;
+    const boxH = 54;
+    addElement({
+      id: makeId(),
+      type: 'signature',
+      imageDataUrl: signatureDesign?.dataUrl || null,
+      fileName: signatureDesign?.fileName || '',
+      label: 'Principal',
+      labelFontSize: 10,
+      labelColor: '#1e293b',
+      removeWhiteBg: true,
+      opacity: 1,
+      x: Math.max(12, Math.round(stageDims.width - boxW - 18)),
+      y: Math.max(12, Math.round(stageDims.height - boxH - 14)),
+      width: boxW,
+      height: boxH,
+    });
+  };
+
   const handleUpdateElement = (id, patch) => {
     setElementsBySide((prev) => ({
       ...prev,
@@ -532,6 +622,7 @@ export default function App() {
           onAddTextElement={(col) => handleAddTextElement(col)}
           onAddPhotoBox={handleAddPhotoBox}
           onAddQrBox={handleAddQrBox}
+          onAddSignatureBox={handleAddSignatureBox}
           onAddStaticText={handleAddStaticText}
           t={t}
         />
@@ -576,6 +667,7 @@ export default function App() {
           selectedElement={selectedElement}
           onUpdateElement={handleUpdateElement}
           onDeleteElement={handleDeleteElement}
+          onUploadSignatureForElement={handleUploadSignatureForElement}
           fonts={fonts}
           columns={excelInfo.columns}
           sheetSettings={sheetSettings}
@@ -591,12 +683,15 @@ export default function App() {
         onClose={() => setIsDesignModalOpen(false)}
         frontDesign={frontDesign}
         backDesign={backDesign}
+        signatureDesign={signatureDesign}
         onUploadFront={handleUploadFront}
         onUploadBack={handleUploadBack}
         onClearBack={() => {
           setBackDesign(null);
           if (activeSide === 'back') setActiveSide('front');
         }}
+        onUploadSignature={handleUploadSignature}
+        onClearSignature={handleClearSignature}
       />
 
       <PdfProgressModal

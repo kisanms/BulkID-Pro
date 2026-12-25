@@ -10,6 +10,7 @@ import {
   Line,
 } from 'react-konva';
 import { ChevronLeft, ChevronRight, CreditCard, Upload } from 'lucide-react';
+import { computeContainRect, removeWhiteBackground } from '../utils/signatureUtils';
 
 // Offscreen canvas for accurate Auto-Shrink Text measurement
 const measureCanvas = document.createElement('canvas');
@@ -134,6 +135,65 @@ function QrBarcodeImage({ codeType, value, width, height }) {
   }
 
   return <KonvaImage image={img} width={width} height={height} />;
+}
+
+function SignatureGraphic({ imageDataUrl, width, height, removeWhiteBg, opacity, placeholderText }) {
+  const [resolvedUrl, setResolvedUrl] = useState(imageDataUrl || null);
+
+  useEffect(() => {
+    let active = true;
+    if (!imageDataUrl) {
+      setResolvedUrl(null);
+      return;
+    }
+    if (!removeWhiteBg) {
+      setResolvedUrl(imageDataUrl);
+      return;
+    }
+    removeWhiteBackground(imageDataUrl).then((out) => {
+      if (active) setResolvedUrl(out || imageDataUrl);
+    });
+    return () => {
+      active = false;
+    };
+  }, [imageDataUrl, removeWhiteBg]);
+
+  const img = useHtmlImage(resolvedUrl);
+
+  if (!img) {
+    return (
+      <Text
+        text={placeholderText || 'SIGNATURE'}
+        width={width}
+        height={height}
+        align="center"
+        verticalAlign="middle"
+        fontSize={10}
+        fontStyle="bold"
+        fill="#6d28d9"
+      />
+    );
+  }
+
+  const rect = computeContainRect(
+    img.naturalWidth || img.width,
+    img.naturalHeight || img.height,
+    0,
+    0,
+    width,
+    height
+  );
+
+  return (
+    <KonvaImage
+      image={img}
+      x={rect.x}
+      y={rect.y}
+      width={rect.width}
+      height={rect.height}
+      opacity={opacity ?? 1}
+    />
+  );
 }
 
 export default function CardCanvas({
@@ -599,6 +659,69 @@ export default function CardCanvas({
                   );
                 }
 
+                if (el.type === 'signature') {
+                  const hasLabel = Boolean(el.label && el.label.trim());
+                  const labelH = hasLabel ? Math.max(12, Math.round((el.labelFontSize || 10) + 4)) : 0;
+                  const imgH = Math.max(12, el.height - labelH);
+
+                  return (
+                    <Group
+                      key={el.id}
+                      ref={(node) => {
+                        if (node) shapeRefs.current[el.id] = node;
+                      }}
+                      x={el.x}
+                      y={el.y}
+                      width={el.width}
+                      height={el.height}
+                      draggable
+                      onClick={() => onSelect(el.id)}
+                      onTap={() => onSelect(el.id)}
+                      onDragMove={handleDragMove}
+                      onDragEnd={(e) => handleDragEnd(el, e)}
+                      onTransformEnd={(e) => handleTransformEnd(el, e)}
+                    >
+                      <Rect
+                        width={el.width}
+                        height={el.height}
+                        fill={el.imageDataUrl ? 'transparent' : 'rgba(245,243,255,0.6)'}
+                        stroke={
+                          isSelected
+                            ? '#7c3aed'
+                            : el.imageDataUrl
+                            ? 'rgba(124,58,237,0.22)'
+                            : '#7c3aed'
+                        }
+                        strokeWidth={1}
+                        dash={el.imageDataUrl && !isSelected ? [3, 3] : [4, 2]}
+                      />
+                      <SignatureGraphic
+                        imageDataUrl={el.imageDataUrl}
+                        width={el.width}
+                        height={imgH}
+                        removeWhiteBg={Boolean(el.removeWhiteBg)}
+                        opacity={el.opacity ?? 1}
+                        placeholderText={t.signaturePlaceholder}
+                      />
+                      {hasLabel && (
+                        <Text
+                          text={el.label}
+                          x={0}
+                          y={imgH}
+                          width={el.width}
+                          height={labelH}
+                          fontSize={el.labelFontSize || 10}
+                          fontFamily="Arial"
+                          fontStyle="bold"
+                          fill={el.labelColor || '#1e293b'}
+                          align="center"
+                          verticalAlign="middle"
+                        />
+                      )}
+                    </Group>
+                  );
+                }
+
                 return null;
               })}
 
@@ -622,10 +745,10 @@ export default function CardCanvas({
               <div className="w-12 h-12 rounded-full bg-blue-600/15 text-blue-600 flex items-center justify-center">
                 <Upload className="w-6 h-6" />
               </div>
-              <span className="text-sm font-bold text-slate-800">
+              <span className="card-prompt-title text-sm font-bold text-slate-900">
                 {activeSide === 'front' ? t.uploadPromptFront : t.uploadPromptBack}
               </span>
-              <span className="text-xs text-slate-500">
+              <span className="card-prompt-sub text-xs font-medium text-slate-600">
                 {t.clickToSelectBg}
               </span>
             </button>

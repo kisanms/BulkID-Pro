@@ -1,20 +1,23 @@
 import React from 'react';
-import { X, Upload, CheckCircle2, Trash2, Image as ImageIcon } from 'lucide-react';
+import { X, Upload, CheckCircle2, Trash2, Image as ImageIcon, PenTool } from 'lucide-react';
 
 export default function CardDesignModal({
   isOpen,
   onClose,
   frontDesign,
   backDesign,
+  signatureDesign,
   onUploadFront,
   onUploadBack,
   onClearBack,
+  onUploadSignature,
+  onClearSignature,
 }) {
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white border border-slate-300 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden">
+      <div className="bg-white border border-slate-300 rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-slate-50">
           <div>
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
@@ -33,7 +36,7 @@ export default function CardDesignModal({
           </button>
         </div>
 
-        <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {/* Front Card */}
           <div className="bg-slate-50 border border-slate-300 rounded-xl p-4 flex flex-col justify-between gap-3">
             <div>
@@ -111,6 +114,55 @@ export default function CardDesignModal({
                 <button
                   onClick={onClearBack}
                   title="Remove Back Design"
+                  className="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Signature (Optional) */}
+          <div className="bg-slate-50 border border-slate-300 rounded-xl p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-bold uppercase tracking-wide text-violet-700 flex items-center gap-1">
+                  <PenTool className="w-3.5 h-3.5" />
+                  Signature (Optional)
+                </span>
+                {signatureDesign && <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
+              </div>
+              <div className="aspect-[86/54] bg-white border-2 border-dashed border-slate-300 rounded-lg overflow-hidden flex items-center justify-center p-2">
+                {signatureDesign ? (
+                  <img
+                    src={signatureDesign.dataUrl}
+                    alt="Signature"
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <span className="text-xs text-slate-500 text-center px-2">
+                    Principal / Office Head Sign (JPG/PNG)
+                  </span>
+                )}
+              </div>
+              {signatureDesign && (
+                <div className="text-[11px] text-slate-600 truncate mt-1.5 font-medium">
+                  {signatureDesign.fileName}
+                </div>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={onUploadSignature}
+                className="flex-1 py-2 px-3 rounded-lg bg-violet-50 hover:bg-violet-100 border border-violet-300 text-violet-800 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <Upload className="w-3.5 h-3.5" />
+                {signatureDesign ? 'Change Sign' : 'Upload Sign'}
+              </button>
+              {signatureDesign && (
+                <button
+                  onClick={onClearSignature}
+                  title="Remove Signature"
                   className="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

@@ -5,6 +5,8 @@
  * 100% identically to the Konva Studio preview at true 300 DPI.
  */
 
+import { computeContainRect, removeWhiteBackground } from './signatureUtils';
+
 export function loadImageElement(src) {
   return new Promise((resolve) => {
     if (!src) {
@@ -186,6 +188,42 @@ export async function renderCardFaceAt300Dpi({
 
       ctx.fillText(text, drawX, y + h / 2);
       ctx.restore();
+    } else if (el.type === 'signature') {
+      const hasLabel = Boolean(el.label && el.label.trim());
+      const labelFontPx = (el.labelFontSize || 10) * scaleAvg;
+      const labelH = hasLabel ? Math.max(12 * scaleAvg, labelFontPx + 4 * scaleAvg) : 0;
+      const imgH = Math.max(10, h - labelH);
+
+      if (el.imageDataUrl) {
+        const srcUrl = el.removeWhiteBg
+          ? await removeWhiteBackground(el.imageDataUrl)
+          : el.imageDataUrl;
+        const sImg = await loadImageElement(srcUrl);
+        if (sImg) {
+          const rect = computeContainRect(
+            sImg.naturalWidth || sImg.width,
+            sImg.naturalHeight || sImg.height,
+            x,
+            y,
+            w,
+            imgH
+          );
+          ctx.save();
+          ctx.globalAlpha = el.opacity ?? 1;
+          ctx.drawImage(sImg, rect.x, rect.y, rect.width, rect.height);
+          ctx.restore();
+        }
+      }
+
+      if (hasLabel) {
+        ctx.save();
+        ctx.font = `bold ${labelFontPx}px Arial`;
+        ctx.fillStyle = el.labelColor || '#1e293b';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(el.label, x + w / 2, y + imgH + labelH / 2);
+        ctx.restore();
+      }
     }
   }
 
