@@ -3,6 +3,8 @@ const fs = require('fs');
 const path = require('path');
 
 const src = process.argv[2];
+const insetArg = Number(process.argv[3]);
+const insetRatio = !Number.isNaN(insetArg) && insetArg > 0 && insetArg < 0.4 ? insetArg : 0.196;
 if (!src || !fs.existsSync(src)) {
   console.error('Usage: node scripts/generate-icon.js <source-image-path>');
   process.exit(1);
@@ -44,7 +46,7 @@ function buildIco(entries) {
 
 (async () => {
   const meta = await sharp(src).metadata();
-  const trimInset = Math.round(meta.width * 0.165);
+  const trimInset = Math.round(meta.width * insetRatio);
   const badgeSize = meta.width - trimInset * 2;
 
   const roundedMask = Buffer.from(

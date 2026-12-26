@@ -165,6 +165,35 @@ function extractLicenseKey(data) {
   );
 }
 
+function extractExpiryDate(data) {
+  if (!data || typeof data !== 'object') return null;
+  return (
+    data.expires_at ||
+    data.expiresAt ||
+    data.expiry_date ||
+    data.valid_until ||
+    data.end_date ||
+    data.license?.expires_at ||
+    data.license?.expiresAt ||
+    data.license?.expiry_date ||
+    data.license?.valid_until ||
+    null
+  );
+}
+
+function extractRegistration(data, fallback) {
+  const src = data?.license && typeof data.license === 'object' ? data.license : data;
+  if (!src || typeof src !== 'object') return fallback || null;
+  const shopName = src.shop_name || src.shopName || fallback?.shopName || '';
+  const ownerName = src.owner_name || src.ownerName || fallback?.ownerName || '';
+  const mobile = src.mobile || fallback?.mobile || '';
+  const city = src.city || fallback?.city || '';
+  const gstNumber = src.gst_number || src.gstNumber || fallback?.gstNumber || '';
+  const planRequested = src.plan_requested || src.planRequested || fallback?.planRequested || '';
+  if (!shopName && !ownerName && !mobile) return fallback || null;
+  return { shopName, ownerName, mobile, city, gstNumber, planRequested };
+}
+
 function evaluateOfflineGrace(cache) {
   if (!cache || cache.status !== 'active') return null;
   const elapsed = Date.now() - (Number(cache.lastChecked) || 0);
@@ -324,7 +353,7 @@ async function registerLicense(formData) {
       remoteStatus = normalizeRemoteStatus(res.data) || 'pending';
       licenseKey = extractLicenseKey(res.data) || licenseKey;
       plan = res.data.plan || res.data.license?.plan || registration.planRequested;
-      expiresAt = res.data.expires_at || res.data.expiresAt || res.data.license?.expires_at || null;
+      expiresAt = extractExpiryDate(res.data) || null;
       remoteMessage = res.data.message || remoteMessage;
     } else {
       remoteMessage =
@@ -404,7 +433,8 @@ async function checkApprovalStatus() {
           plan: res.data.plan || res.data.license?.plan || cache?.plan || cache?.registration?.planRequested || 'Pro',
           product: PRODUCT_ID,
           machineId,
-          expiresAt: res.data.expires_at || res.data.expiresAt || res.data.license?.expires_at || cache?.expiresAt || null,
+          expiresAt: extractExpiryDate(res.data) || cache?.expiresAt || null,
+          registration: extractRegistration(res.data, cache?.registration),
           lastChecked: Date.now(),
           offlineGrace: false,
           graceDaysLeft: 7,
